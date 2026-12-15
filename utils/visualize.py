@@ -93,9 +93,10 @@ def add_pancarte(name, center, width, height, text):
     )
 
 
-def visualize(rows, row_labels, operator_name):
+def visualize(rows, row_labels, operator_name, low_power=False):
     """
     Args:
+        low_power : bool, initially hide all images, point maps and graphs
         rows : list[list[tuple]]
             rows[r][c] = (
                 dataset_name,
@@ -194,8 +195,9 @@ def visualize(rows, row_labels, operator_name):
             ps.register_point_cloud(
                 name=f"{dataset_name}/point map",
                 points=nodes,
-                radius=0.0005,
-                point_render_mode="sphere",
+                radius=0.00005,
+                point_render_mode="quad",
+                enabled=not low_power,
             ).add_color_quantity(
                 name="rgb",
                 values=rgb[valid],
@@ -242,9 +244,9 @@ def visualize(rows, row_labels, operator_name):
                         name=f"{dataset_name}/{method}/{name}",
                         nodes=sub_nodes,
                         edges=sub_edges,
-                        radius=0.0001,
+                        radius=0.00001,
                         color=color,
-                        enabled=enabled,
+                        enabled=enabled and not low_power,
                     )
 
             frame_z = 0.3 * scale
@@ -316,7 +318,7 @@ def visualize(rows, row_labels, operator_name):
                 name=f"{dataset_name}/image",
                 vertices=image_verts,
                 faces=image_faces,
-                enabled=True,
+                enabled=not low_power,
                 material="flat",
                 edge_width=0.0,
             )
